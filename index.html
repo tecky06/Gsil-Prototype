@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GSIL - Global Signal Intelligence Layer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark">G</span>
+        <div>
+          <strong>GSIL</strong>
+          <small>Signal Intelligence</small>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button">Dashboard</button>
+        <button class="nav-item" data-view="vendors" type="button">Vendors</button>
+        <button class="nav-item" data-view="signals" type="button">Approval Gate</button>
+        <button class="nav-item" data-view="sources" type="button">Sources</button>
+        <button class="nav-item" data-view="internal" type="button">Internal Gate</button>
+        <button class="nav-item" data-view="audit" type="button">Audit Trail</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="live-dot"></span>
+        <div>
+          <strong>Auto-pull active</strong>
+          <small>Next global pull 02:00 IST</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Amadeus GCC Vendor Intelligence</p>
+          <h1>Global Signal Intelligence Layer</h1>
+        </div>
+        <label class="search">
+          <span>Search</span>
+          <input id="globalSearch" type="search" placeholder="Find vendor, signal, source">
+        </label>
+        <button class="icon-btn" id="notifyBtn" type="button" aria-label="Notifications">
+          <span class="bell"></span>
+          <b id="notificationCount">6</b>
+        </button>
+      </header>
+
+      <section id="dashboard" class="view active" aria-labelledby="dashboardTitle">
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Executive View</p>
+            <h2 id="dashboardTitle">Monday morning vendor truth</h2>
+          </div>
+          <button class="primary-btn" id="runPullBtn" type="button">Run auto-pull now</button>
+        </div>
+
+        <div class="metric-grid" id="metricGrid"></div>
+
+        <div class="dashboard-grid">
+          <section class="panel portfolio-panel">
+            <div class="section-title">
+              <h3>Portfolio Health</h3>
+              <span id="portfolioUpdated">Live</span>
+            </div>
+            <div class="portfolio-bars" id="portfolioBars"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">
+              <h3>Top Risks This Week</h3>
+              <span>AI relevance gated</span>
+            </div>
+            <div id="riskList" class="risk-list"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="section-title">
+            <h3>Vendor Scorecards</h3>
+            <div class="segmented">
+              <button class="active" data-filter="all" type="button">All</button>
+              <button data-filter="red" type="button">Red</button>
+              <button data-filter="amber" type="button">Amber</button>
+              <button data-filter="green" type="button">Green</button>
+            </div>
+          </div>
+          <div class="vendor-grid" id="vendorGrid"></div>
+        </section>
+      </section>
+
+      <section id="vendors" class="view" aria-labelledby="vendorsTitle">
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Vendor Control</p>
+            <h2 id="vendorsTitle">Schedules, specialist handling, and PRISM weights</h2>
+          </div>
+        </div>
+        <div class="vendor-table" id="vendorTable"></div>
+      </section>
+
+      <section id="signals" class="view" aria-labelledby="signalsTitle">
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Human Approval Gate</p>
+            <h2 id="signalsTitle">Review signals before they move scores</h2>
+          </div>
+          <div class="action-row">
+            <button class="secondary-btn" id="bulkRejectBtn" type="button">Reject low confidence</button>
+            <button class="primary-btn" id="bulkApproveBtn" type="button">Approve high confidence</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <select id="signalTypeFilter" aria-label="Signal type">
+            <option value="all">All signal types</option>
+            <option value="Financial">Financial</option>
+            <option value="Operational">Operational</option>
+            <option value="Risk">Risk</option>
+            <option value="People">People</option>
+          </select>
+          <select id="signalSentimentFilter" aria-label="Signal sentiment">
+            <option value="all">All sentiment</option>
+            <option value="Positive">Positive</option>
+            <option value="Negative">Negative</option>
+          </select>
+          <select id="signalVendorFilter" aria-label="Signal vendor"></select>
+        </div>
+        <div class="signal-list" id="signalList"></div>
+      </section>
+
+      <section id="sources" class="view" aria-labelledby="sourcesTitle">
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Client Source Library</p>
+            <h2 id="sourcesTitle">Manage credible signal sources</h2>
+          </div>
+        </div>
+        <form class="source-form" id="sourceForm">
+          <input id="sourceName" type="text" placeholder="Source name" required>
+          <input id="sourceUrl" type="url" placeholder="https://source.example" required>
+          <select id="sourceCategory">
+            <option>Financial News</option>
+            <option>Industry Data</option>
+            <option>Regulatory</option>
+            <option>People Data</option>
+            <option>Business News</option>
+          </select>
+          <select id="sourceConfidence">
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+          <button class="primary-btn" type="submit">Add source</button>
+        </form>
+        <div class="source-list" id="sourceList"></div>
+      </section>
+
+      <section id="internal" class="view" aria-labelledby="internalTitle">
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Amadeus Internal Data Gate</p>
+            <h2 id="internalTitle">Upload or paste internal vendor evidence</h2>
+          </div>
+        </div>
+        <div class="internal-grid">
+          <form class="internal-form panel" id="internalForm">
+            <label>
+              Vendor
+              <select id="internalVendor"></select>
+            </label>
+            <label>
+              PRISM dimension
+              <select id="internalDimension">
+                <option value="P">P - Performance</option>
+                <option value="R">R - Risk Profile</option>
+                <option value="I">I - Integration</option>
+                <option value="S">S - Score & Value</option>
+                <option value="M">M - Market Fit</option>
+              </select>
+            </label>
+            <label>
+              Internal influence
+              <input id="internalWeight" type="range" min="10" max="60" value="30">
+              <span id="internalWeightValue">30% internal / 70% external</span>
+            </label>
+            <label>
+              Period
+              <input id="internalPeriod" type="month" value="2026-06">
+            </label>
+            <label>
+              Evidence
+              <textarea id="internalEvidence" rows="7" placeholder="Paste SLA breach notes, CSAT summary, invoice insight, audit finding, or delivery update" required></textarea>
+            </label>
+            <button class="primary-btn" type="submit">Save and recalculate</button>
+          </form>
+          <section class="panel">
+            <div class="section-title">
+              <h3>Latest Internal Inputs</h3>
+              <span>Feeds PRISM after approval</span>
+            </div>
+            <div id="internalFeed" class="audit-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="audit" class="view" aria-labelledby="auditTitle">
+        <div class="view-heading">
+          <div>
+            <p class="eyebrow">Defensible Decisions</p>
+            <h2 id="auditTitle">Signal audit trail and score history</h2>
+          </div>
+          <button class="secondary-btn" id="qbrBtn" type="button">Generate QBR snapshot</button>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="section-title">
+              <h3>Score History</h3>
+              <select id="historyVendor"></select>
+            </div>
+            <svg id="historyChart" class="history-chart" viewBox="0 0 720 260" role="img" aria-label="PRISM score history chart"></svg>
+          </section>
+          <section class="panel">
+            <div class="section-title">
+              <h3>Audit Trail</h3>
+              <span id="auditCount"></span>
+            </div>
+            <div id="auditList" class="audit-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

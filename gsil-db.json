@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "nextId": 1007,
+    "lastSchedulerRun": "2026-06-04T17:29:27.224Z",
+    "schedulerMode": "demo",
+    "generatedAt": "2026-06-04T17:28:39.493Z"
+  },
+  "vendors": [
+    {
+      "id": "tcs",
+      "name": "TCS",
+      "category": "Strategic Technology",
+      "tier": "Strategic",
+      "schedule": "Daily",
+      "lastPull": "Just now",
+      "nextPull": "Tomorrow 02:00",
+      "status": "green",
+      "specialist": false,
+      "dimensions": {
+        "P": 8.95,
+        "R": 7.4,
+        "I": 8.1,
+        "S": 9.2,
+        "M": 8
+      },
+      "history": [
+        8.1,
+        8.2,
+        8.4,
+        8.3,
+        8.5,
+        8.4,
+        8.38,
+        8.47
+      ]
+    },
+    {
+      "id": "infosys",
+      "name": "Infosys",
+      "category": "Digital Services",
+      "tier": "Core",
+      "schedule": "Weekly",
+      "lastPull": "Just now",
+      "nextPull": "Next week 02:00",
+      "status": "amber",
+      "specialist": false,
+      "dimensions": {
+        "P": 7.8,
+        "R": 6.9,
+        "I": 7.5,
+        "S": 7.7,
+        "M": 7.3
+      },
+      "history": [
+        7.9,
+        7.8,
+        7.7,
+        7.6,
+        7.5,
+        7.4
+      ]
+    },
+    {
+      "id": "sabrelink",
+      "name": "SabreLink Labs",
+      "category": "GDS Integration Specialist",
+      "tier": "Specialist",
+      "schedule": "Daily",
+      "lastPull": "Just now",
+      "nextPull": "Tomorrow 02:00",
+      "status": "green",
+      "specialist": true,
+      "dimensions": {
+        "P": 6.9,
+        "R": 6.6,
+        "I": 9.2,
+        "S": 6.8,
+        "M": 8.9
+      },
+      "history": [
+        7.2,
+        7.4,
+        7.5,
+        7.7,
+        7.9,
+        8.2
+      ]
+    },
+    {
+      "id": "globex",
+      "name": "Globex BPO",
+      "category": "Operations Partner",
+      "tier": "Watchlist",
+      "schedule": "Manual",
+      "lastPull": "3 days ago",
+      "nextPull": "Manual only",
+      "status": "red",
+      "specialist": false,
+      "dimensions": {
+        "P": 5.9,
+        "R": 5.7,
+        "I": 6.1,
+        "S": 6.5,
+        "M": 6.2
+      },
+      "history": [
+        7.2,
+        6.9,
+        6.7,
+        6.5,
+        6.2,
+        6
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "name": "Economic Times",
+      "url": "https://economictimes.indiatimes.com",
+      "category": "Financial News",
+      "confidence": "High",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "NASSCOM Reports",
+      "url": "https://nasscom.in",
+      "category": "Industry Data",
+      "confidence": "High",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Moneycontrol",
+      "url": "https://moneycontrol.com",
+      "category": "Financial News",
+      "confidence": "High",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "LinkedIn Workforce",
+      "url": "https://linkedin.com",
+      "category": "People Data",
+      "confidence": "Medium",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "EPFO Data",
+      "url": "https://epfindia.gov.in",
+      "category": "Regulatory",
+      "confidence": "High",
+      "active": false
+    },
+    {
+      "id": 6,
+      "name": "Business Standard",
+      "url": "https://business-standard.com",
+      "category": "Business News",
+      "confidence": "Medium",
+      "active": true
+    }
+  ],
+  "signals": [
+    {
+      "id": 1004,
+      "vendorId": "sabrelink",
+      "title": "Delivery delay noted by account team",
+      "source": "Moneycontrol",
+      "confidence": 85,
+      "type": "Operational",
+      "sentiment": "Negative",
+      "dimension": "P",
+      "impact": 6,
+      "summary": "SabreLink Labs: A delivery milestone slipped and the account team requested a tighter weekly remediation cadence.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:29:27.224Z"
+    },
+    {
+      "id": 1003,
+      "vendorId": "infosys",
+      "title": "Margin expansion in managed services",
+      "source": "Economic Times",
+      "confidence": 82,
+      "type": "Financial",
+      "sentiment": "Positive",
+      "dimension": "S",
+      "impact": 7,
+      "summary": "Infosys: Recent coverage points to improving margin discipline and healthier large-deal execution.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:29:27.224Z"
+    },
+    {
+      "id": 1002,
+      "vendorId": "tcs",
+      "title": "Compliance process improvement disclosed",
+      "source": "Business Standard",
+      "confidence": 70,
+      "type": "Risk",
+      "sentiment": "Positive",
+      "dimension": "R",
+      "impact": 6,
+      "summary": "TCS: The vendor disclosed investments in compliance automation and governance controls.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:29:27.224Z"
+    },
+    {
+      "id": 101,
+      "vendorId": "tcs",
+      "title": "Revenue growth accelerates",
+      "source": "Moneycontrol",
+      "confidence": 92,
+      "type": "Financial",
+      "sentiment": "Positive",
+      "dimension": "S",
+      "impact": 8,
+      "summary": "TCS reported 12% revenue increase driven by digital transformation. Net profit rose 15% and margin commentary stayed stable.",
+      "status": "approved",
+      "createdAt": "2026-06-04T17:28:39.499Z",
+      "reviewedAt": "2026-06-04T17:29:25.808Z",
+      "reviewedBy": "Procurement Head"
+    },
+    {
+      "id": 102,
+      "vendorId": "tcs",
+      "title": "Attrition rate rising",
+      "source": "LinkedIn Workforce",
+      "confidence": 66,
+      "type": "People",
+      "sentiment": "Negative",
+      "dimension": "P",
+      "impact": 7,
+      "summary": "Employee turnover rose to 15% against a lower peer average. Delivery continuity may need closer monitoring.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    },
+    {
+      "id": 103,
+      "vendorId": "infosys",
+      "title": "Compliance audit watch item",
+      "source": "Business Standard",
+      "confidence": 58,
+      "type": "Risk",
+      "sentiment": "Negative",
+      "dimension": "R",
+      "impact": 6,
+      "summary": "A regional compliance note references vendor governance controls that may require additional evidence from the account team.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    },
+    {
+      "id": 104,
+      "vendorId": "sabrelink",
+      "title": "New GDS connector certification",
+      "source": "NASSCOM Reports",
+      "confidence": 88,
+      "type": "Operational",
+      "sentiment": "Positive",
+      "dimension": "I",
+      "impact": 9,
+      "summary": "SabreLink Labs completed a new connector certification aligned with airline retailing integration standards.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    },
+    {
+      "id": 105,
+      "vendorId": "globex",
+      "title": "SLA breach cluster in Q2",
+      "source": "Internal incident feed",
+      "confidence": 94,
+      "type": "Operational",
+      "sentiment": "Negative",
+      "dimension": "P",
+      "impact": 9,
+      "summary": "Three P1 operations breaches were logged in a 30-day window. Remediation plan remains partially open.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    },
+    {
+      "id": 106,
+      "vendorId": "globex",
+      "title": "Unverified merger speculation",
+      "source": "Low confidence web source",
+      "confidence": 32,
+      "type": "Financial",
+      "sentiment": "Negative",
+      "dimension": "R",
+      "impact": 5,
+      "summary": "A low-confidence source claims the vendor is seeking consolidation. No credible publication has corroborated the report.",
+      "status": "pending",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    }
+  ],
+  "internalInputs": [
+    {
+      "id": 1006,
+      "vendorId": "tcs",
+      "dimension": "P",
+      "weight": 30,
+      "period": "2026-06",
+      "evidence": "June CSAT improved to 4.8 and invoice variance closed below threshold.",
+      "when": "Just now",
+      "createdAt": "2026-06-04T17:29:53.465Z"
+    },
+    {
+      "id": 201,
+      "vendorId": "globex",
+      "dimension": "P",
+      "weight": 35,
+      "period": "2026-05",
+      "evidence": "SLA breach records added by Operations PMO.",
+      "when": "Today 09:14",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    }
+  ],
+  "audit": [
+    {
+      "id": 1007,
+      "message": "TCS: internal Performance evidence saved at 30% weighting.",
+      "actor": "Integration Terminal",
+      "createdAt": "2026-06-04T17:29:53.466Z"
+    },
+    {
+      "id": 1005,
+      "message": "Auto-pull generated 3 new pending signals from 5 active sources.",
+      "actor": "Scheduler",
+      "createdAt": "2026-06-04T17:29:27.224Z"
+    },
+    {
+      "id": 1001,
+      "message": "TCS: approved \"Revenue growth accelerates\" with impact 8 on Score & Value.",
+      "actor": "Procurement Head",
+      "createdAt": "2026-06-04T17:29:25.809Z"
+    },
+    {
+      "id": 301,
+      "message": "System auto-pulled 26 vendor signals at 02:00 IST.",
+      "actor": "Scheduler",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    },
+    {
+      "id": 302,
+      "message": "Procurement Head approved SabreLink certification with impact 9 on Integration.",
+      "actor": "Procurement Head",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    },
+    {
+      "id": 303,
+      "message": "Globex BPO moved to red after internal SLA breach evidence.",
+      "actor": "PRISM Engine",
+      "createdAt": "2026-06-04T17:28:39.499Z"
+    }
+  ]
+}
